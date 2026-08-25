@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # Ollama - LLM inference engine
+  # For air-gapped deployment, pre-pull models on host:
+  # ollama pull llama2
+  # ollama pull mistral
+  # ollama pull phi
+  ollama:
+    image: ollama/ollama:latest
+    container_name: aeromed-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      # Persist models across container restarts
+      # For air-gapped: Mount local model cache here
+      - ollama-models:/root/.ollama
+    environment:
+      # Optimize for CPU (adjust if GPU available)
+      - OLLAMA_MODELS=/root/.ollama/models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - aeromed-network
+
+  # AeroMed API Server
+  aeromed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aeromed-api
+    depends_on:
+      ollama:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist telemetry and data
+      - aeromed-data:/app/data
+      - aeromed-telemetry:/app/.telemetry
+    environment:
+      - AEROMED_LOG_LEVEL=info
+      - AEROMED_TEMPERATURE=0.0
+      - AEROMED_MAX_TOKENS=500
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - AEROMED_DUCKDB_PATH=/app/data/telemetry.duckdb
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - aeromed-network
+    restart: unless-stopped
+
+volumes:
+  # Model storage (persistent)
+  ollama-models:
+    driver: local
+
+  # Telemetry and data storage (persistent)
+  aeromed-data:
+    driver: local
+  aeromed-telemetry:
+    driver: local
+
+networks:
+  # Isolated network for AeroMed services
+  aeromed-network:
+    driver: bridge

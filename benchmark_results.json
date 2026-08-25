@@ -1,0 +1,122 @@
+[
+  {
+    "model": "llama2",
+    "test": "aviation_maintenance",
+    "vertical": "aviation",
+    "success": true,
+    "latency_ms": 51259.47976112366,
+    "attempts": 1,
+    "wall_time_seconds": 51.26048040390015,
+    "error": null
+  },
+  {
+    "model": "llama2",
+    "test": "aviation_ad_compliance",
+    "vertical": "aviation",
+    "success": true,
+    "latency_ms": 60458.01544189453,
+    "attempts": 1,
+    "wall_time_seconds": 60.460009813308716,
+    "error": null
+  },
+  {
+    "model": "llama2",
+    "test": "healthcare_medication",
+    "vertical": "healthcare",
+    "success": true,
+    "latency_ms": 54240.00883102417,
+    "attempts": 1,
+    "wall_time_seconds": 54.24000883102417,
+    "error": null
+  },
+  {
+    "model": "llama2",
+    "test": "healthcare_lab_results",
+    "vertical": "healthcare",
+    "success": false,
+    "latency_ms": 424705.70039749146,
+    "attempts": 4,
+    "wall_time_seconds": 424.70721530914307,
+    "error": "\"Invalid error type: 'json_parsing'\""
+  },
+  {
+    "model": "mistral",
+    "test": "aviation_maintenance",
+    "vertical": "aviation",
+    "success": true,
+    "latency_ms": 58874.40323829651,
+    "attempts": 1,
+    "wall_time_seconds": 58.87440323829651,
+    "error": null
+  },
+  {
+    "model": "mistral",
+    "test": "aviation_ad_compliance",
+    "vertical": "aviation",
+    "success": true,
+    "latency_ms": 59308.841705322266,
+    "attempts": 1,
+    "wall_time_seconds": 59.30940222740173,
+    "error": null
+  },
+  {
+    "model": "mistral",
+    "test": "healthcare_medication",
+    "vertical": "healthcare",
+    "success": true,
+    "latency_ms": 41487.91694641113,
+    "attempts": 1,
+    "wall_time_seconds": 41.488933801651,
+    "error": null
+  },
+  {
+    "model": "mistral",
+    "test": "healthcare_lab_results",
+    "vertical": "healthcare",
+    "success": false,
+    "latency_ms": 399092.9753780365,
+    "attempts": 4,
+    "wall_time_seconds": 399.09399151802063,
+    "error": "7 validation errors for LabResultsInterpretation\nconfidence\n  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\ntest_name\n  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nresult_value\n  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nresult_unit\n  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nreference_range\n  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nabnormality_status\n  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nclinical_significance\n  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+  },
+  {
+    "model": "phi",
+    "test": "aviation_maintenance",
+    "vertical": "aviation",
+    "success": true,
+    "latency_ms": 67802.65808105469,
+    "attempts": 4,
+    "wall_time_seconds": 67.80468130111694,
+    "error": null
+  },
+  {
+    "model": "phi",
+    "test": "aviation_ad_compliance",
+    "vertical": "aviation",
+    "success": false,
+    "latency_ms": 242052.31642723083,
+    "attempts": 4,
+    "wall_time_seconds": 242.05484700202942,
+    "error": "\"Invalid error type: 'json_parsing'\""
+  },
+  {
+    "model": "phi",
+    "test": "healthcare_medication",
+    "vertical": "healthcare",
+    "success": true,
+    "latency_ms": 18448.456525802612,
+    "attempts": 1,
+    "wall_time_seconds": 18.45332169532776,
+    "error": null
+  },
+  {
+    "model": "phi",
+    "test": "healthcare_lab_results",
+    "vertical": "healthcare",
+    "success": false,
+    "latency_ms": 76916.7320728302,
+    "attempts": 4,
+    "wall_time_seconds": 76.9167320728302,
+    "error": "\"Invalid error type: 'json_parsing'\""
+  }
+]

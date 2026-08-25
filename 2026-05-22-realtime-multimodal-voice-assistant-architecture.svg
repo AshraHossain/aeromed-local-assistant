@@ -1,0 +1,176 @@
+<svg viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .component { fill: #3b82f6; stroke: #1e40af; stroke-width: 2; }
+      .service { fill: #10b981; stroke: #047857; stroke-width: 2; }
+      .fallback { fill: #f97316; stroke: #c2410c; stroke-width: 2; }
+      .error { fill: #ef4444; stroke: #b91c1c; stroke-width: 2; }
+      .text { font-family: Arial, sans-serif; font-size: 13px; fill: white; text-anchor: middle; font-weight: bold; }
+      .label { font-family: Arial, sans-serif; font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .latency { font-family: Arial, sans-serif; font-size: 10px; fill: #666; font-style: italic; }
+      .arrow { stroke: #1f2937; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .dash-arrow { stroke: #f97316; stroke-width: 2; fill: none; stroke-dasharray: 5,5; marker-end: url(#arrowhead-orange); }
+      .title { font-family: Arial, sans-serif; font-size: 24px; fill: #1f2937; font-weight: bold; }
+      .section-title { font-family: Arial, sans-serif; font-size: 14px; fill: #1f2937; font-weight: bold; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#1f2937" />
+    </marker>
+    <marker id="arrowhead-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#f97316" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="600" y="35" class="title">Real-Time Multimodal Voice Assistant Architecture</text>
+
+  <!-- Main Pipeline Section -->
+  <text x="50" y="80" class="section-title">PRIMARY PIPELINE</text>
+
+  <!-- User Input -->
+  <rect x="50" y="100" width="120" height="60" class="component" rx="5"/>
+  <text x="110" y="135" class="text">User Audio</text>
+  <text x="110" y="150" class="latency">Input</text>
+
+  <!-- ASR Component -->
+  <rect x="220" y="100" width="120" height="60" class="service" rx="5"/>
+  <text x="280" y="130" class="text">ASR</text>
+  <text x="280" y="150" class="latency">100-200ms</text>
+
+  <!-- Arrow: User → ASR -->
+  <path d="M 170 130 L 220 130" class="arrow"/>
+
+  <!-- LLM Component -->
+  <rect x="390" y="100" width="120" height="60" class="service" rx="5"/>
+  <text x="450" y="130" class="text">LLM</text>
+  <text x="450" y="150" class="latency">200-800ms</text>
+
+  <!-- Arrow: ASR → LLM -->
+  <path d="M 340 130 L 390 130" class="arrow"/>
+
+  <!-- TTS Component -->
+  <rect x="560" y="100" width="120" height="60" class="service" rx="5"/>
+  <text x="620" y="130" class="text">TTS</text>
+  <text x="620" y="150" class="latency">100-300ms</text>
+
+  <!-- Arrow: LLM → TTS -->
+  <path d="M 510 130 L 560 130" class="arrow"/>
+
+  <!-- Audio Output -->
+  <rect x="730" y="100" width="120" height="60" class="component" rx="5"/>
+  <text x="790" y="135" class="text">User Speaker</text>
+  <text x="790" y="150" class="latency">Output</text>
+
+  <!-- Arrow: TTS → Output -->
+  <path d="M 680 130 L 730 130" class="arrow"/>
+
+  <!-- Total Latency Box -->
+  <rect x="900" y="100" width="250" height="60" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="5"/>
+  <text x="1025" y="125" class="label" style="fill: #92400e; font-weight: bold;">End-to-End Latency</text>
+  <text x="1025" y="150" class="label" style="fill: #b45309; font-size: 12px;">Target: &lt;2 seconds (P99)</text>
+
+  <!-- Parallel Processing Section -->
+  <text x="50" y="220" class="section-title">PARALLEL PROCESSING OPTIMIZATION</text>
+
+  <!-- Pre-warming LLM -->
+  <rect x="220" y="240" width="110" height="50" fill="#9333ea" stroke="#6b21a8" stroke-width="2" rx="5"/>
+  <text x="275" y="270" class="text" style="font-size: 11px;">Pre-warm LLM</text>
+
+  <!-- Arrow from ASR to pre-warm -->
+  <path d="M 280 160 L 280 200 L 275 200 L 275 240" class="arrow"/>
+
+  <!-- Queue TTS -->
+  <rect x="560" y="240" width="110" height="50" fill="#9333ea" stroke="#6b21a8" stroke-width="2" rx="5"/>
+  <text x="615" y="270" class="text" style="font-size: 11px;">Queue TTS Early</text>
+
+  <!-- Arrow from LLM to queue TTS -->
+  <path d="M 450 160 L 450 210 L 615 210 L 615 240" class="arrow"/>
+
+  <!-- Resilience & Fallback Section -->
+  <text x="50" y="350" class="section-title">RESILIENCE & FALLBACK LOGIC</text>
+
+  <!-- Tier 1: Full Pipeline -->
+  <rect x="50" y="370" width="200" height="100" class="service" rx="5" opacity="0.9"/>
+  <text x="150" y="395" class="text" style="font-size: 12px;">TIER 1: Full Pipeline</text>
+  <text x="150" y="415" class="label" style="fill: white; font-size: 10px;">ASR → LLM → TTS</text>
+  <text x="150" y="430" class="label" style="fill: white; font-size: 10px;">Latency: &lt;2s</text>
+  <text x="150" y="450" class="label" style="fill: white; font-size: 10px;">Primary path</text>
+
+  <!-- Tier 2: Cached Responses -->
+  <rect x="290" y="370" width="200" height="100" class="fallback" rx="5" opacity="0.9"/>
+  <text x="390" y="395" class="text" style="font-size: 12px;">TIER 2: Cache</text>
+  <text x="390" y="415" class="label" style="fill: white; font-size: 10px;">If LLM fails</text>
+  <text x="390" y="430" class="label" style="fill: white; font-size: 10px;">Use pre-computed</text>
+  <text x="390" y="450" class="label" style="fill: white; font-size: 10px;">responses</text>
+
+  <!-- Tier 3: Text Fallback -->
+  <rect x="530" y="370" width="200" height="100" class="fallback" rx="5" opacity="0.9"/>
+  <text x="630" y="395" class="text" style="font-size: 12px;">TIER 3: Text</text>
+  <text x="630" y="415" class="label" style="fill: white; font-size: 10px;">If TTS fails</text>
+  <text x="630" y="430" class="label" style="fill: white; font-size: 10px;">Display text</text>
+  <text x="630" y="450" class="label" style="fill: white; font-size: 10px;">response</text>
+
+  <!-- Tier 4: Silence + Retry -->
+  <rect x="770" y="370" width="200" height="100" class="error" rx="5" opacity="0.9"/>
+  <text x="870" y="395" class="text" style="font-size: 12px;">TIER 4: Retry</text>
+  <text x="870" y="415" class="label" style="fill: white; font-size: 10px;">Complete failure</text>
+  <text x="870" y="430" class="label" style="fill: white; font-size: 10px;">Brief silence +</text>
+  <text x="870" y="450" class="label" style="fill: white; font-size: 10px;">retry mechanism</text>
+
+  <!-- Fallback flow arrows -->
+  <path d="M 150 470 L 290 420" class="dash-arrow"/>
+  <path d="M 390 470 L 530 420" class="dash-arrow"/>
+  <path d="M 630 470 L 770 420" class="dash-arrow"/>
+
+  <!-- Error Handling Section -->
+  <text x="50" y="540" class="section-title">ERROR DETECTION & HANDLING</text>
+
+  <!-- Timeout Monitor -->
+  <rect x="50" y="560" width="280" height="80" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" rx="5"/>
+  <text x="190" y="585" class="label" style="fill: #3730a3; font-weight: bold;">Timeout Monitor</text>
+  <text x="190" y="605" class="label" style="fill: #3730a3;">ASR: 5-10s | LLM: 8-15s</text>
+  <text x="190" y="620" class="label" style="fill: #3730a3;">TTS: 3-5s</text>
+  <text x="190" y="635" class="label" style="fill: #3730a3;">→ Triggers fallback</text>
+
+  <!-- Circuit Breaker -->
+  <rect x="370" y="560" width="280" height="80" fill="#fecaca" stroke="#dc2626" stroke-width="2" rx="5"/>
+  <text x="510" y="585" class="label" style="fill: #7f1d1d; font-weight: bold;">Circuit Breaker</text>
+  <text x="510" y="605" class="label" style="fill: #7f1d1d;">3 consecutive failures</text>
+  <text x="510" y="620" class="label" style="fill: #7f1d1d;">→ 30s cooldown</text>
+  <text x="510" y="635" class="label" style="fill: #7f1d1d;">→ Use cache/fallback</text>
+
+  <!-- Health Check -->
+  <rect x="690" y="560" width="280" height="80" fill="#dbeafe" stroke="#0284c7" stroke-width="2" rx="5"/>
+  <text x="830" y="585" class="label" style="fill: #0c2d6b; font-weight: bold;">Health Check</text>
+  <text x="830" y="605" class="label" style="fill: #0c2d6b;">Periodic pings</text>
+  <text x="830" y="620" class="label" style="fill: #0c2d6b;">Track P50/P95/P99</text>
+  <text x="830" y="635" class="label" style="fill: #0c2d6b;">Alerting threshold</text>
+
+  <!-- Monitoring Section -->
+  <text x="50" y="720" class="section-title">OBSERVABILITY & METRICS</text>
+
+  <!-- Latency Tracking -->
+  <rect x="50" y="740" width="320" height="100" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" rx="5"/>
+  <text x="210" y="765" class="label" style="fill: #15803d; font-weight: bold;">Real-Time Latency Tracking</text>
+  <text x="210" y="785" class="label" style="fill: #15803d;">• ASR → LLM (text gen delay)</text>
+  <text x="210" y="800" class="label" style="fill: #15803d;">• LLM → TTS (synthesis start)</text>
+  <text x="210" y="815" class="label" style="fill: #15803d;">• TTS playback start time</text>
+  <text x="210" y="830" class="label" style="fill: #15803d;">• End-to-end SLO (P99 &lt;2s)</text>
+
+  <!-- Error Tracking -->
+  <rect x="410" y="740" width="320" height="100" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="5"/>
+  <text x="570" y="765" class="label" style="fill: #991b1b; font-weight: bold;">Error & Fallback Tracking</text>
+  <text x="570" y="785" class="label" style="fill: #991b1b;">• Error rates per component</text>
+  <text x="570" y="800" class="label" style="fill: #991b1b;">• Fallback activation logs</text>
+  <text x="570" y="815" class="label" style="fill: #991b1b;">• Circuit breaker state</text>
+  <text x="570" y="830" class="label" style="fill: #991b1b;">• Recovery success rate</text>
+
+  <!-- User Experience -->
+  <rect x="770" y="740" width="320" height="100" fill="#faf5ff" stroke="#9333ea" stroke-width="2" rx="5"/>
+  <text x="930" y="765" class="label" style="fill: #5b21b6; font-weight: bold;">User Experience Metrics</text>
+  <text x="930" y="785" class="label" style="fill: #5b21b6;">• Time to first token</text>
+  <text x="930" y="800" class="label" style="fill: #5b21b6;">• Time to first audio</text>
+  <text x="930" y="815" class="label" style="fill: #5b21b6;">• Response completion time</text>
+  <text x="930" y="830" class="label" style="fill: #5b21b6;">• User satisfaction (NPS)</text>
+</svg>

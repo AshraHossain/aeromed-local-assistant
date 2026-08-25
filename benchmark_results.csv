@@ -1,0 +1,34 @@
+model,test,vertical,success,latency_ms,attempts,wall_time_seconds,error
+llama2,aviation_maintenance,aviation,True,51259.47976112366,1,51.26048040390015,
+llama2,aviation_ad_compliance,aviation,True,60458.01544189453,1,60.460009813308716,
+llama2,healthcare_medication,healthcare,True,54240.00883102417,1,54.24000883102417,
+llama2,healthcare_lab_results,healthcare,False,424705.70039749146,4,424.70721530914307,"""Invalid error type: 'json_parsing'"""
+mistral,aviation_maintenance,aviation,True,58874.40323829651,1,58.87440323829651,
+mistral,aviation_ad_compliance,aviation,True,59308.841705322266,1,59.30940222740173,
+mistral,healthcare_medication,healthcare,True,41487.91694641113,1,41.488933801651,
+mistral,healthcare_lab_results,healthcare,False,399092.9753780365,4,399.09399151802063,"7 validation errors for LabResultsInterpretation
+confidence
+  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+test_name
+  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+result_value
+  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+result_unit
+  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+reference_range
+  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+abnormality_status
+  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+clinical_significance
+  Field required [type=missing, input_value={'results': [{'test_name'..., 'source_span': None}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+phi,aviation_maintenance,aviation,True,67802.65808105469,4,67.80468130111694,
+phi,aviation_ad_compliance,aviation,False,242052.31642723083,4,242.05484700202942,"""Invalid error type: 'json_parsing'"""
+phi,healthcare_medication,healthcare,True,18448.456525802612,1,18.45332169532776,
+phi,healthcare_lab_results,healthcare,False,76916.7320728302,4,76.9167320728302,"""Invalid error type: 'json_parsing'"""

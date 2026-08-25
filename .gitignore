@@ -1,0 +1,96 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Claude Code local settings (machine-specific, not shared)
+.claude/settings.local.json
+
+# Office lock files (LibreOffice/OpenOffice)
+.~lock.*#
+
+# Node.js (ad-hoc npm-installed tooling, e.g. docx generation scripts)
+node_modules/
+
+# Generated knowledge-graph output (graphify skill)
+graphify-out/
+.graphify_incremental.json
+.graphify_python
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Model weights and large files
+models/
+*.gguf
+*.bin
+*.pt
+*.pth
+
+# Evaluation results (keep structure, ignore data)
+evals/results/*
+!evals/results/.gitkeep
+evals/gold/*.parquet
+evals/synthetic/*.parquet
+
+# Ollama
+ollama_models/
+
+# DuckDB (main production database)
+telemetry.duckdb
+telemetry.duckdb.wal
+
+# Telemetry temporary files (benchmark, evaluation, testing)
+.telemetry/
+telemetry/
+*.duckdb
+*.duckdb.wal
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# Documentation (personal notes)
+Notes.md
+Q&A.md
