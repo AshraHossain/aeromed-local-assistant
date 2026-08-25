@@ -4,13 +4,26 @@
 
 A privacy-first, fully offline AI assistant for regulated industries (aviation, healthcare, defense). Runs quantized language models locally via Ollama. Structured output reliability through Pydantic validation with multi-attempt retry. Built for environments where cloud LLM APIs are not viable.
 
+## Framework
+
+AeroMed follows the SuperClaude Framework project structure:
+
+- [`PLANNING.md`](PLANNING.md) — architecture, module responsibilities, and
+  the doc/reality gaps to know about before trusting a doc at face value
+  (source of truth, kept in sync with `CLAUDE.md`)
+- [`TASK.md`](TASK.md) — priority-ordered task list
+- [`plugins/`](plugins/README.md) — reserved extension point for new
+  verticals, a swappable inference backend, and eval scorers
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — development setup and contribution
+  workflow
+
 ## Quick Start
 
 ### Prerequisites
 
 - Python 3.11
 - Ollama (running on localhost:11434)
-- uv package manager
+- [uv](https://docs.astral.sh/uv/) package manager
 
 ### Installation
 
@@ -19,8 +32,9 @@ A privacy-first, fully offline AI assistant for regulated industries (aviation, 
 git clone <repo>
 cd aeromed-local-assistant
 
-# Install dependencies (with dev tools)
-uv pip install -e ".[dev]"
+# Install dependencies (uv reads pyproject.toml; dev tools are included
+# automatically via [dependency-groups] — no extra flag needed)
+uv sync
 
 # Copy environment template
 cp .env.example .env
@@ -45,30 +59,30 @@ ollama pull llama2
 
 ```bash
 # All tests
-pytest
+uv run pytest
 
 # With coverage
-pytest --cov=src
+uv run pytest --cov=src
 
 # Specific module
-pytest tests/test_schemas.py -v
+uv run pytest tests/test_schemas.py -v
 ```
 
 ### Verify Installation
 
 ```bash
 # Check Python version
-python --version
+uv run python --version
 # Expected: 3.11.x
 
 # Check imports
-python -c "from src.inference.client import OllamaClient; print('OK')"
+uv run python -c "from src.inference.client import OllamaClient; print('OK')"
 
 # Run type checking
-mypy src/ --strict
+uv run mypy src/ --strict
 
 # Run linting
-ruff check src/
+uv run ruff check src/
 ```
 
 ## Usage
@@ -77,7 +91,7 @@ ruff check src/
 
 ```bash
 # Start server
-python -m uvicorn src.inference.api:app --reload
+uv run uvicorn src.inference.api:app --reload
 
 # Server runs on http://localhost:8000
 # API docs: http://localhost:8000/docs
@@ -200,14 +214,14 @@ See [docs/architecture.md](docs/architecture.md) for detailed four-layer design.
 
 ```bash
 # Type check (strict mode)
-mypy src/ --strict
+uv run mypy src/ --strict
 
 # Lint & format
-ruff check src/
-ruff format src/
+uv run ruff check src/
+uv run ruff format src/
 
 # All pre-commit checks
-ruff check src/ && mypy src/ --strict && pytest tests/ -q
+uv run ruff check src/ && uv run mypy src/ --strict && uv run pytest tests/ -q
 ```
 
 ### Adding a New Task Schema
@@ -270,13 +284,13 @@ store.export_to_parquet("eval_results.parquet")
 
 ```bash
 # All tests
-pytest
+uv run pytest
 
 # Specific test file
-pytest tests/test_schemas.py -v
+uv run pytest tests/test_schemas.py -v
 
 # With coverage
-pytest --cov=src --cov-report=html
+uv run pytest --cov=src --cov-report=html
 
 # Coverage report opens in htmlcov/index.html
 ```
