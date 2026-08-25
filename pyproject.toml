@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Privacy-first offline AI assistant for regulated industries"
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = {text = "Proprietary"}
 authors = [
     {name = "Ashraf Hossain", email = "ashrafuzzmanhossain@gmail.com"}
 ]

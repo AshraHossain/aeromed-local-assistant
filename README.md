@@ -307,7 +307,7 @@ For questions on the architecture or design decisions, see [COWORK_BRIEF.md](COW
 
 ## License
 
-MIT
+Proprietary. See [LICENSE](LICENSE). All rights reserved.
 
 ## Author
 
